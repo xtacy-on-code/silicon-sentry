@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAINFRAME // ACCESS GRANTED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;700&display=swap');
+        
+        :root {
+            --neon: #00ff41; /* Classic Matrix Green */
+            --bg: #000;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--neon);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Matrix Rain Effect (Simple CSS version) */
+        body::before {
+            content: "1 0 1 0 0 1 1 0 1 0 1 1 0 0 1";
+            position: absolute; top: 0; left: 0; right: 0;
+            font-size: 20px; opacity: 0.1;
+            word-spacing: 50px; line-height: 40px;
+            transform: rotate(90deg);
+            white-space: pre-wrap;
+            animation: rain 5s linear infinite;
+        }
+        
+        @keyframes rain { from { background-position: 0% 0%; } to { background-position: 0% 100%; } }
+
+        h1 { font-size: 4rem; text-shadow: 0 0 20px var(--neon); margin-bottom: 20px; }
+        
+        .box {
+            border: 2px solid var(--neon);
+            padding: 50px;
+            background: rgba(0, 255, 65, 0.05);
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.2);
+            position: relative;
+            max-width: 600px;
+        }
+
+        .flag-container {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            background: #000;
+            padding: 20px;
+            border: 1px dashed var(--neon);
+            animation: blink 3s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { border-color: var(--neon); } 50% { border-color: transparent; } }
+
+        .typewriter {
+            overflow: hidden; white-space: nowrap; margin: 0 auto; letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end);
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>ACCESS GRANTED</h1>
+        <div class="typewriter">
+            <p>Identity confirmed: HUMAN.</p>
+        </div>
+        <p>You have successfully bypassed the bot exclusion protocol.</p>
+        
+        <div class="flag-container">
+            FLAG: CTF{d0nt_f0rg3t_th3_r0b0ts}
+        </div>
+    </div>
+
+</body>
+</html>
